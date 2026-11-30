@@ -788,3 +788,8 @@ and ch4 reached 629.906 mV; physical identities of ch3/ch4 remain unknown.
 Acquisition ended because Windows denied atomic replacement of the metadata
 JSON (WinError 5), not because of the earlier lock-in timeouts. Last saved
 row was OK. No Windows code changed during this analysis.
+
+Additional early-run review: two abrupt X voltage steps at 10:48:52 and
+11:16:24 EST on Nov 27. See [full-resolution graph](results/nov27-28-analysis/figures/14_early_abrupt_drops.png)
+and the analysis notes. The steps are real, but the indicated temperatures
+are well above nominal Bi-2223 Tc.

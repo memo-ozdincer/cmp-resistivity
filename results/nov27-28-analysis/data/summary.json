@@ -87,6 +87,10 @@
     [
       "13_voltage_vs_unidentified_channels",
       "Raw diode voltage only, useful for investigating the physical sensor mapping; no assumed conversion."
+    ],
+    [
+      "14_early_abrupt_drops",
+      "Full resolution early voltage steps; indicated temperatures do not identify a superconducting transition."
     ]
   ],
   "Cold hold": {

@@ -6,6 +6,38 @@ test uploads are excluded. The longest run is the primary cooling/hold/warming
 analysis; earlier restarts are included separately so no missing interval is
 silently reconstructed.
 
+## Early sharp voltage steps — additional review
+
+The user recalled seeing a sharp fall at the very beginning. A full-resolution
+search across **all five** real snapshots identified two clear steps, which
+were not adequately represented in the original overview/100–115 K zoom.
+
+| Event (Toronto EST, Nov 27) | X before | X shortly afterward | Indicated base plate T | Indicated sample T |
+|---|---:|---:|---:|---:|
+| 10:48:52, early run 154752 | 1.4682 mV | 0.6468 mV one second later | 297.30 K | 296.60 K |
+| 11:16:24, long run 160355 | 1.2600 mV | 0.8740 mV two seconds later | 149.09 K | 230.87 K |
+
+The first step is approximately 56% within two one-second samples, with
+almost no simultaneous indicated temperature change. The second step is
+approximately 31% in four seconds; within another ~20 seconds it settles
+near 0.83 mV (34% below the preceding value). Both steps are sustained in
+the following rows and marked OK. Y remains near its earlier baseline
+after brief transients. The second event occurs ~12.5 minutes after the
+long-run start, before the separately recorded overload at 11:19:36.
+Neither indicated sensor temperature is near 100–115 K at these steps;
+Ch3 is ~989.1 mV at the second event but its identity is unknown.
+
+These are genuine abrupt electrical observations, not just smooth
+cooldown drift. No event markers or continuous measured current are
+available to establish cause. A setting/current/contact change or a
+misidentified/lagging thermometer is possible. Ask whether current,
+phase, wiring or cooling operations changed at those exact times.
+Do not label either event Tc solely from the sharpness of the voltage step.
+
+[Full-resolution comparison](figures/14_early_abrupt_drops.png) and
+[event rows](data/early_event_rows.csv) preserve the points. Reproduce using
+python results/nov27-28-analysis/early_events.py after analyze.py.
+
 ## Findings for the lab report
 
 **The electrical signal decreases substantially during cooling and the cold hold,
@@ -241,7 +273,7 @@ and distinguish thermal lag from intrinsic transition width.
 - raw/: five original GitHub backup ZIPs, source inventory, hashes verified.
 - data/: complete merged and long-run derived compressed CSVs, 1 K statistics,
   calibration sensitivities, repeatability and JSON summary.
-- figures/: thirteen scientific figures in PNG, PDF and SVG. Axis zooms are
+- figures/: fourteen scientific figures in PNG, PDF and SVG. Axis zooms are
   disclosed; raw points are preserved. Use the full-range plot alongside zooms.
 - photos/: original Nov 17–18 setup photos supplied earlier, JPEG previews,
   contact sheet, captions. These document early setup, not final Nov 27 wiring.
