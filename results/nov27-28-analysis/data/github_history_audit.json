@@ -1,0 +1,15 @@
+{
+  "audited_ref": "f7d5fe3f40a1a0220dadb91a99c669a4ca40670d",
+  "unique_snapshots": 432,
+  "real_snapshots": 425,
+  "synthetic_snapshots": 7,
+  "real_filenames": [
+    "20261127T154548_360881Z.csv",
+    "20261127T154752_082400Z.csv",
+    "20261127T155017_093654Z.csv",
+    "20261127T155428_093146Z.csv",
+    "20261127T160355_181989Z.csv"
+  ],
+  "all_historical_real_csvs_exact_prefix_of_frozen_file": true,
+  "uncovered": []
+}

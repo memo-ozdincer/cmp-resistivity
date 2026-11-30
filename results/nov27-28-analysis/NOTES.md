@@ -6,6 +6,49 @@ test uploads are excluded. The longest run is the primary cooling/hold/warming
 analysis; earlier restarts are included separately so no missing interval is
 silently reconstructed.
 
+## Full GitHub history audit and morning restarts
+
+The user clarified that the full experiment includes all morning restart
+segments, beginning with the first real GitHub upload. We audited every
+distinct historical snapshot on main, not just the latest file listing.
+432 unique snapshots: 425 real, seven synthetic. Every historic real CSV
+is a byte-for-byte prefix of one of the five frozen final CSVs. No additional
+real run filenames or missing uploaded records were found. This verifies
+uploaded data completeness, not readings that never reached GitHub.
+
+| Run | Start EST Nov 27 | End EST | Rows |
+|---|---|---|---:|
+| 1 | 10:45:49 | 10:45:49 | 1 |
+| 2 | 10:47:53 | 10:50:09 | 137 |
+| 3 | 10:50:18 | 10:53:43 | 206 |
+| 4 | 10:54:29 | 11:03:47 | 558 |
+| 5 | 11:03:56 | Nov 28 21:56:15 | 62,769 |
+
+Exact restart gaps: 123.346, 9.088, 45.903 and 9.201 seconds.
+Combined session starts with the initial warm reading and spans ~35.17 h.
+All 63,671 rows are sorted by UTC timestamp; no duplicates. Original sample
+indices and run-relative times retained; new session_elapsed_s measures
+time from the first uploaded reading, preserving gaps.
+
+The morning zoom resolves an important detail: the 10:48:52 room-temperature
+voltage drop persists into run 3, then the voltage rises again and reaches
+~1.38 mV before substantial cooling begins. The 11:16:24 cooling step is
+distinct. Consequently the first drop is not evidence of a low-temperature
+transition based on the recorded temperatures. The matched later cooling and
+warming events still merit discussion, with calibration/current limitations.
+
+- [Combined session CSV (gzip)](data/combined_session.csv.gz)
+- [Full history audit](data/github_history_audit.json)
+- [425 real and 7 simulated snapshot audit rows](data/github_snapshot_history.csv)
+- [Restart gap table](data/restart_gaps.csv)
+- [Entire session plot](figures/17_combined_session.png)
+- [Morning restart zoom](figures/18_morning_restarts_zoom.png)
+- [All-run voltage-temperature plot](figures/19_combined_voltage_temperature.png)
+
+Reproduce: audit_history.py audits the origin/main history;
+combined_session.py reads the already merged dataset and produces the three
+plots and combined CSV. Both scripts are independent of Windows acquisition.
+
 ## Early sharp voltage steps — additional review
 
 The user recalled seeing a sharp fall at the very beginning. A full-resolution
@@ -306,7 +349,7 @@ and distinguish thermal lag from intrinsic transition width.
 - raw/: five original GitHub backup ZIPs, source inventory, hashes verified.
 - data/: complete merged and long-run derived compressed CSVs, 1 K statistics,
   calibration sensitivities, repeatability and JSON summary.
-- figures/: sixteen scientific figures in PNG, PDF and SVG. Axis zooms are
+- figures/: nineteen scientific figures in PNG, PDF and SVG. Axis zooms are
   disclosed; raw points are preserved. Use the full-range plot alongside zooms.
 - photos/: original Nov 17–18 setup photos supplied earlier, JPEG previews,
   contact sheet, captions. These document early setup, not final Nov 27 wiring.
