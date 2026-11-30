@@ -1,0 +1,110 @@
+{
+  "rows": 62769,
+  "all_real_rows": 63671,
+  "valid": 62768,
+  "run": "20261127T160355_181989Z",
+  "start": "2026-11-27T16:03:56.241428+00:00",
+  "end": "2026-11-29T02:56:15.148800+00:00",
+  "hours": 34.87191871444445,
+  "cold_start_h": 1.463333465,
+  "cold_end_h": 17.424886534444447,
+  "min_base_K": 77.15833076210839,
+  "min_sample_K": 153.039297282204,
+  "end_base_K": 252.08055338986196,
+  "end_sample_K": 292.4333385229811,
+  "period_median_s": 2.0000145,
+  "read_duration_median_s": 1.550604399999429,
+  "max_gap_s": 3.999984,
+  "X_min_mV": 0.1098,
+  "quality_counts": {
+    "ok": 62768,
+    "lockin_overload": 1
+  },
+  "current_logged": 0,
+  "settings": {
+    "REFMODE": "0",
+    "IMODE": "0",
+    "VMODE": "1",
+    "IE": "0",
+    "DCCOUPLE": "0",
+    "FLOAT": "1",
+    "REFP.": "0.0E+00",
+    "TC.": "2.0E-01",
+    "SEN.": "2.0E-03",
+    "OF.": "3.7E+01",
+    "OA.": "8.00004E-01"
+  },
+  "termination_error": "PermissionError: [WinError 5] Access is denied: 'data\\\\runs\\\\20261127T160355_181989Z.csv.json.tmp' -> 'data\\\\runs\\\\20261127T160355_181989Z.csv.json'",
+  "figures": [
+    [
+      "01_long_run_overview",
+      "Shaded interval is the operational cold hold (base plate \u226478 K, first to last crossing). Main signal scale excludes high spikes visually; all original rows preserved."
+    ],
+    [
+      "02_all_four_raw_diodes",
+      "Channel 3 reaches ~991 mV, while channel 2 does not reach its assumed 619 mV anchor. Mapping must be independently traced."
+    ],
+    [
+      "03_voltage_vs_both_temperatures",
+      "Same electrical measurements against two temperature estimates. Sample never reaches literature search band under current calibration."
+    ],
+    [
+      "04_cooling_zoom",
+      "100\u2013115 K shaded on base plate axis; sample axis shows measured range. No smoothing; y zoom differs between directions."
+    ],
+    [
+      "05_warming_zoom",
+      "100\u2013115 K shaded on base plate axis; sample axis shows measured range. No smoothing; y zoom differs between directions."
+    ],
+    [
+      "06_hysteresis_and_warming_detail",
+      "Large separation between cooling and warming curves, with no corresponding return to initial voltage."
+    ],
+    [
+      "07_cold_hold_drift",
+      "Voltage continues falling during nearly constant base plate temperature; time dependence confounds R(T)."
+    ],
+    [
+      "08_xy_magnitude_phase",
+      "Phase calculated from reported X and Y. Sequential readouts may disagree with independently queried magnitude/phase during transients."
+    ],
+    [
+      "09_all_real_segments",
+      "Includes early runs; each run plotted separately, not bridged across missing intervals."
+    ],
+    [
+      "10_binned_voltage_spread",
+      "1 K median and 16\u201384 percentile bars, at least five rows per bin. Temporal drift and correlation mean these are descriptive spreads, not confidence intervals."
+    ],
+    [
+      "11_calibration_sensitivity",
+      "Illustrative \u00b110 mV change of cold anchor only; scenario, not measured uncertainty."
+    ],
+    [
+      "12_conditional_resistance",
+      "Assumes unchanged 79.8 mA RMS from previous bench check and unity gain/phase alignment; not a verified resistance or resistivity."
+    ],
+    [
+      "13_voltage_vs_unidentified_channels",
+      "Raw diode voltage only, useful for investigating the physical sensor mapping; no assumed conversion."
+    ]
+  ],
+  "Cold hold": {
+    "rows": 28732,
+    "X_median_mV": 0.3054,
+    "first_5min_median_mV": 0.6312,
+    "last_5min_median_mV": 0.202
+  },
+  "Cooling": {
+    "rows": 2633,
+    "X_median_mV": 0.7028,
+    "first_5min_median_mV": 1.3142,
+    "last_5min_median_mV": 0.6364
+  },
+  "Warming": {
+    "rows": 31403,
+    "X_median_mV": 0.17479999999999998,
+    "first_5min_median_mV": 0.1996,
+    "last_5min_median_mV": 0.1392
+  }
+}

@@ -772,3 +772,19 @@ those files predate corrections that are recorded above.
 Local checkout: /Users/memoozdincer/Documents/3f/APL/resistivity.
 Local-generated output/ is ignored by Git. Source, tests, documented results
 and snapshots live on main. No secret access tokens are part of the notes.
+
+## Nov 27–28 final run analysis (30 November)
+
+See [complete analysis, photos and uncertainty notes](results/nov27-28-analysis/NOTES.md)
+and the [graph gallery](results/nov27-28-analysis/report.html). All five real
+run backups (63,671 readings) are preserved there. The 62,769-row long run spans
+34.872 h; one overload was excluded from electrical comparisons. Actual cadence
+was ~2 s with four diode channels. Cooling/hold/warming graphs, temperature
+zoom, raw extra channels, uncertainty sensitivities and a conditional resistance
+plot are included. The major voltage drop occurs over the cold hold and does not
+reverse on warming; a small base plate 95–110 K bump is visible but not a
+validated Tc. Ch2 minimum estimated temperature 153.04 K, ch3 reached 990.73 mV,
+and ch4 reached 629.906 mV; physical identities of ch3/ch4 remain unknown.
+Acquisition ended because Windows denied atomic replacement of the metadata
+JSON (WinError 5), not because of the earlier lock-in timeouts. Last saved
+row was OK. No Windows code changed during this analysis.
