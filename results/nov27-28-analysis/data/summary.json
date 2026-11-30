@@ -111,6 +111,10 @@
     [
       "19_combined_voltage_temperature",
       "All five runs, both provisional temperatures"
+    ],
+    [
+      "20_room_temperature_drop_recovery",
+      "Room-temperature drop, recovery, overloads and sensor temperature"
     ]
   ],
   "Cold hold": {

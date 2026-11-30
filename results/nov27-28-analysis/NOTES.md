@@ -114,6 +114,83 @@ not a confirmed reversible superconducting transition.
 Both use unsmoothed voltage data; dashed lines on Figure 15 represent window
 medians. Reproduce using warming_events.py after analyze.py.
 
+## Quantitative analysis of all early drops and recoveries
+
+A further analysis of the combined session uses explicit short pre/post
+windows (see [event statistics](data/drop_event_statistics.csv)).
+These medians characterize settled readings around each abrupt change,
+rather than relying on a single sample. The selected windows are recorded
+in the CSV, together with sample counts, X/Y, magnitude, phase, both
+temperature estimates, extra raw diode voltages and within-window SDs.
+
+| Event | Local time | Median X before → after (mV) | Change |
+|---|---|---:|---:|
+| Room-temperature drop | Nov 27 10:48:52 | 1.4688 → 0.6176 | −58.0% |
+| Room-temperature recovery | Nov 27 10:52:31 | 0.6088 → 1.4104 | +131.7% |
+| Cooling drop | Nov 27 11:16:24 | 1.2606 → 0.8246 | −34.6% |
+| Warming step near 98 K | Nov 28 06:20:10 | 0.1919 → 0.2111 | +10.0% |
+| Warming reverse step near 147 K | Nov 28 09:58:20 | 0.1871 → 0.2059 | +10.0% |
+
+### Room-temperature control observation
+
+The first large drop occurs near 297.30 K base plate and 296.59 K sample.
+The low voltage persists through the restart into the next run, then
+recovers in two stages around 10:52:08 and 10:52:31. Five overload-flagged
+rows occur during this recovery at 10:52:20 and 10:52:27–30, including
+readings reaching ±6 mV. The subsequent X is near 1.41 mV while both
+temperature estimates remain near room temperature. This establishes that
+large abrupt electrical changes were possible without substantial indicated
+temperature change. It is an empirical counterexample to interpreting every
+sharp voltage step as a superconducting transition. No contemporaneous
+event note identifies the cause. The restarts themselves do not explain
+the initial drop, which occurred within a continuous segment.
+
+[Figure 20](figures/20_room_temperature_drop_recovery.png) shows both the
+normal-signal scale and a separate panel retaining overloads at full scale.
+The entire combined dataset has six overload-flagged rows (five in run 3,
+one in run 5) and one interrupted row; no such row is removed from raw data.
+
+### Cooling event, reverse event and phase
+
+The cooling step's settled magnitude hypot(X,Y) falls from 1.2618 to
+0.8267 mV, almost the same fractional reduction as X. Y medians change only
+0.0544→0.0582 mV, and computed phase changes 2.47→4.04 degrees. The
+room-temperature step also changes magnitude 1.4698→0.6205 mV. Thus a pure
+reference-axis rotation of a fixed-amplitude signal cannot account for the
+changes. This does not identify their physical cause: actual current,
+contact configuration, instrument gain, and sample impedance remain possible
+contributors. The cooling step is much larger than the corresponding warming
+rise near the same indicated temperatures (−436 µV versus +18.8 µV in these
+settled windows, ~4.3% recovery). The exact near-step temperatures were
+reported in Figure 16; window-median temperatures naturally differ because
+the apparatus is changing temperature across the windows. The matching
+indicated temperatures are interesting, but not a calibrated Tc.
+
+### Instrument settings and repeatability
+
+All five run metadata records give identical initial lock-in settings:
+37 Hz, 0.800004 V oscillator amplitude, 2 mV sensitivity, 0.2 s time
+constant, 0° reference phase, A-only input. The last run adds diode
+channels 3 and 4; earlier runs log ch1/2 only. See
+[settings comparison](data/initial_settings_comparison.csv). This rules
+out a difference in the *recorded initial* lock-in configuration as an
+explanation between runs, but settings were not continuously recorded;
+current monitor was not logged, so a load/current change is not excluded.
+
+Pre/post X standard deviations are descriptive spread, not confidence
+bounds. Around the long-run cooling event they are 0.614 and 1.562 µV,
+respectively, much smaller than the 436 µV step. Around the 147 K
+warming event they are 1.689 and 0.980 µV, also smaller than the 18.8 µV
+increase. These events therefore stand out above local variability.
+A statistical test against random noise is not sufficient to establish
+a superconducting interpretation in the presence of systematic changes.
+The next investigation should compare the raw diode voltages and current
+monitor, any apparatus actions around 10:48, 10:52 and 11:16, and the
+physical sensor map. The observed drops/recoveries should be reported,
+with the candidate thermal transition separated from unverified causation.
+
+Reproduce this analysis using drop_analysis.py after combined_session.py.
+
 ## Findings for the lab report
 
 **The electrical signal decreases substantially during cooling and the cold hold,
@@ -349,7 +426,7 @@ and distinguish thermal lag from intrinsic transition width.
 - raw/: five original GitHub backup ZIPs, source inventory, hashes verified.
 - data/: complete merged and long-run derived compressed CSVs, 1 K statistics,
   calibration sensitivities, repeatability and JSON summary.
-- figures/: nineteen scientific figures in PNG, PDF and SVG. Axis zooms are
+- figures/: twenty scientific figures in PNG, PDF and SVG. Axis zooms are
   disclosed; raw points are preserved. Use the full-range plot alongside zooms.
 - photos/: original Nov 17–18 setup photos supplied earlier, JPEG previews,
   contact sheet, captions. These document early setup, not final Nov 27 wiring.
