@@ -162,7 +162,7 @@ accuracy; use covariance-aware propagation of the shared calibration
 coefficients, and account for thermal lag and possible connection changes.
 An unlogged sample current still prevents a validated resistance or
 resistivity figure. See the earlier complete uncertainty treatment in
-[parent notes](../NOTES.md).
+[legacy uncertainty notes](../legacy/NOTES.md).
 
 ## Reproduction
 

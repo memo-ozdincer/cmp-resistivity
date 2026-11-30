@@ -7,7 +7,7 @@ rev=git('rev-parse','origin/main').decode().strip()
 records=git('log',rev,'--format=%H','--raw','--no-abbrev','--no-renames','--','live/').decode().splitlines()
 seen=set(); audit=[]; commit=''
 final={}
-for f in (P/'raw').glob('*.zip'):
+for f in (P.parent/'raw').glob('*.zip'):
  with zipfile.ZipFile(f) as z:
   n=next(n for n in z.namelist() if n.endswith('.csv'))
   final[n]=z.read(n)

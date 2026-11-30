@@ -10,7 +10,7 @@ P=Path(__file__).resolve().parent
 ROOT=P.parents[1];sys.path.insert(0,str(ROOT))
 from sensor_calibration import profile_coefficients,load_profile,invert_fixed_log
 OUT=P/'recalibrated';OUT.mkdir(exist_ok=True)
-d=pd.read_csv(P/'data/combined_session.csv.gz',low_memory=False)
+d=pd.read_csv(P/'legacy/data/combined_session.csv.gz',low_memory=False)
 d['time']=pd.to_datetime(d.timestamp_utc,utc=True,format='mixed')
 start=pd.Timestamp('2026-11-27T16:03:56.241428Z')
 d['long_run_h']=(d.time-start).dt.total_seconds()/3600

@@ -14,7 +14,7 @@ plt.rcParams.update({'font.size':10,'axes.grid':True,'grid.alpha':.22,'figure.dp
 PROFILE={'base_plate':(433.18815384615385,981.166),'sample':(28.08,619.0)}
 TW,TC=296.65,77.
 frames=[]; inventory=[]; metadata={}
-for path in sorted((ROOT/'raw').glob('*.zip')):
+for path in sorted((ROOT.parent/'raw').glob('*.zip')):
     with zipfile.ZipFile(path) as z:
         name=next(n for n in z.namelist() if n.endswith('.csv'))
         meta=json.loads(z.read(name+'.json')); metadata[path.stem]=meta

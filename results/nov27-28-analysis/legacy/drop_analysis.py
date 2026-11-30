@@ -33,7 +33,7 @@ for label,stamp,pre,post in events:
  stats.append(r)
 pd.DataFrame(stats).to_csv(P/'data/drop_event_statistics.csv',index=False)
 settings=[]
-for f in sorted((P/'raw').glob('*.zip')):
+for f in sorted((P.parent/'raw').glob('*.zip')):
  with zipfile.ZipFile(f) as z:
   name=next(n for n in z.namelist() if n.endswith('.csv')); m=json.loads(z.read(name+'.json'))
   settings.append(dict(run=f.stem,extra_channels=str(m['arguments']['extra_channels']),**m['lockin_settings']))
