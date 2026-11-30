@@ -241,12 +241,12 @@ def main(argv=None):
             print(f'{lockin_identity}\n{thermo.identity}')
             print('temperature_reported_k fields preserve the unverified SIM922 curve; raw diode voltages are saved.')
             if profile is not None:
-                print(f"Named sensor temperatures use {profile['id']}: PROVISIONAL linear calibration.")
+                print(f"Named sensor temperatures use {profile['id']}: PROVISIONAL {profile['model']} calibration.")
                 for name, sensor in profile['sensors'].items():
                     print(f"{name} ch{sensor['channel']}: {sensor['warm']['voltage_mv']:.6g} mV at "
                           f"{sensor['warm']['temperature_k']:.2f} K; {sensor['cold']['voltage_mv']:.6g} mV at "
                           f"{sensor['cold']['temperature_k']:.2f} K (provisional; see metadata assumptions).")
-                print('Linear calibration extrapolates beyond reference points; those estimates are labelled extrapolated.')
+                print('Calibration extrapolates beyond reference points; those estimates are labelled extrapolated.')
             print('Current is not automatically read from the scope; document MON OUT checks separately.')
             if args.check:
                 print(json.dumps(metadata, indent=2, default=str))

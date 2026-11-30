@@ -1,0 +1,39 @@
+{
+  "id": "nov27-measured-anchors-log-fixed-v1",
+  "status": "provisional",
+  "model": "log-fixed",
+  "c3_mv": 0.405,
+  "sensors": {
+    "base_plate": {
+      "channel": 1,
+      "warm": {
+        "temperature_k": 296.65,
+        "voltage_mv": 431.53942603550297
+      },
+      "cold": {
+        "temperature_k": 77.0,
+        "voltage_mv": 980.758783888889
+      },
+      "provenance": "Nov 27 combined CSV: warm before 15:54:29 UTC; cold long-run hours 4\u20135. Mean valid readings. See recalibrated/reference_statistics.csv."
+    },
+    "sample": {
+      "channel": 2,
+      "warm": {
+        "temperature_k": 296.65,
+        "voltage_mv": 28.382384615384613
+      },
+      "cold": {
+        "temperature_k": 77.0,
+        "voltage_mv": 376.13098611111104
+      },
+      "provenance": "Nov 27 combined CSV: warm before 15:54:29 UTC; cold long-run hours 4\u20135. Mean valid readings. See recalibrated/reference_statistics.csv."
+    }
+  },
+  "limitations": [
+    "Warm interval is the user-confirmed pre-LN2 baseline, assigned 23.5 C.",
+    "Cold interval is hours 4\u20135 of the long run, assigned nominal 77 K for both identified sensors at user request; sample equilibrium is not independently established.",
+    "c3=0.405 mV taken from original supplied code, not fitted independently.",
+    "Only ch1 and ch2 have both anchors. Ch3/4 remain unidentified.",
+    "Retains extrapolated temperatures and raw voltages; absolute accuracy and model validity not independently established."
+  ]
+}

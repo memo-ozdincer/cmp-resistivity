@@ -793,3 +793,14 @@ Additional early-run review: two abrupt X voltage steps at 10:48:52 and
 11:16:24 EST on Nov 27. See [full-resolution graph](results/nov27-28-analysis/figures/14_early_abrupt_drops.png)
 and the analysis notes. The steps are real, but the indicated temperatures
 are well above nominal Bi-2223 Tc.
+
+## Updated Nov 27 measured-anchor calibration
+
+[New analysis and channel mapping investigation](results/nov27-28-analysis/recalibrated/NOTES.md).
+Handout fixed-log model with c3=0.405 mV from supplied code; room temperature
+reference uses actual pre-LN2 baseline, cold uses long-run hours 4–5 at assumed
+77 K. New selectable profile calibrations/nov27-measured-anchors.json.
+The sample warming feature at 06:20 EST now appears near 115.5 K; major
+cooling and later matching warming steps remain near 185 and 183 K. Ch3
+is a strong reservoir-diode candidate; ch4 remains unidentified. User recalls
+unplug/replug actions which may explain transient abnormalities.

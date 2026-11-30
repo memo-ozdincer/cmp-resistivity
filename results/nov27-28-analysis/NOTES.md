@@ -1,5 +1,7 @@
 # Nov 27–28 BSCCO experiment: data analysis and observations
 
+**New calibration:** see [measured-anchor log-model analysis](recalibrated/NOTES.md) and [revised graphs](recalibrated/report.html). The older temperatures below are retained as historical comparisons; use the new data for the updated temperature estimates.
+
 Prepared 30 November 2026. All five real Windows run snapshots are frozen in
 [raw/](raw/), with source commit, paths and SHA-256 verification. Synthetic
 test uploads are excluded. The longest run is the primary cooling/hold/warming

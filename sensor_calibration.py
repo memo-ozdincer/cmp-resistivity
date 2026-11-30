@@ -16,8 +16,12 @@ SENSOR_FIELDS = ['sensor_calibration_id'] + [f'{sensor}_{suffix}' for sensor in 
 
 def load_profile(path=DEFAULT_PROFILE):
     profile = json.loads(Path(path).read_text(encoding='utf-8'))
-    if profile.get('model') != 'linear' or profile.get('status') != 'provisional':
-        raise ValueError('Expected a provisional linear sensor profile.')
+    if profile.get('model') not in ('linear', 'log-fixed') or profile.get('status') != 'provisional':
+        raise ValueError('Expected a provisional linear or fixed-log sensor profile.')
+    if profile['model'] == 'log-fixed':
+        c3 = profile.get('c3_mv')
+        if not isinstance(c3, (int, float)) or not math.isfinite(c3) or c3 < 0:
+            raise ValueError('Fixed-log profile requires finite nonnegative c3_mv.')
     if set(profile.get('sensors', {})) != set(SENSORS) or not profile.get('id'):
         raise ValueError('Profile must name base_plate and sample and have an id.')
     channels = []
@@ -33,9 +37,41 @@ def load_profile(path=DEFAULT_PROFILE):
         if not (0 < cold['temperature_k'] < warm['temperature_k'] and
                 0 < warm['voltage_mv'] < cold['voltage_mv'] < 2500):
             raise ValueError('Require increasing diode voltage for decreasing temperature.')
+        if profile['model'] == 'log-fixed':
+            c1, c2 = fit_two_points((warm['temperature_k'], warm['voltage_mv'] + c3 * math.log(warm['temperature_k'])),
+                                    (cold['temperature_k'], cold['voltage_mv'] + c3 * math.log(cold['temperature_k'])))
+            if c2 <= 0:
+                raise ValueError('Fixed-log slope must be positive.')
     if len(set(channels)) != len(channels):
         raise ValueError('Sensors must use different channels.')
     return profile
+
+
+def profile_coefficients(profile, sensor):
+    warm, cold = sensor['warm'], sensor['cold']
+    c3 = profile.get('c3_mv', 0.0) if profile['model'] == 'log-fixed' else 0.0
+    c1, c2 = fit_two_points((warm['temperature_k'], warm['voltage_mv'] + c3 * math.log(warm['temperature_k'])),
+                            (cold['temperature_k'], cold['voltage_mv'] + c3 * math.log(cold['temperature_k'])))
+    return c1, c2, c3
+
+
+def invert_fixed_log(voltage, c1, c2, c3):
+    if c3 == 0:
+        return temperature_from_mv(voltage, c1, c2)
+    # Positive-temperature monotonic inverse. Extend beyond both reference points.
+    # Solve in log(T) to remain stable even far beyond the calibration interval.
+    low, high = -700.0, math.log(max(1000., abs(c1-voltage)/c2 + 1000.))
+    def residual(u):
+        return c1 - c2 * math.exp(u) - c3 * u - voltage
+    if residual(low) < 0 or residual(high) > 0:
+        raise ValueError('Voltage outside representable positive-temperature model.')
+    for _ in range(65):
+        mid = (low + high)/2
+        if residual(mid) > 0:
+            low = mid
+        else:
+            high = mid
+    return math.exp((low+high)/2)
 
 
 def named_reading(profile, channel, voltage_mv):
@@ -51,10 +87,9 @@ def named_reading(profile, channel, voltage_mv):
         try:
             voltage = float(voltage_mv)
             if math.isfinite(voltage):
-                params = fit_two_points((warm['temperature_k'], warm['voltage_mv']),
-                                        (cold['temperature_k'], cold['voltage_mv']))
-                temperature = temperature_from_mv(voltage, *params)
-                quality = ('provisional_linear' if
+                params = profile_coefficients(profile, sensor)
+                temperature = invert_fixed_log(voltage, *params)
+                quality = (('provisional_log_fixed' if profile['model'] == 'log-fixed' else 'provisional_linear') if
                            warm['voltage_mv'] - 1e-9 <= voltage <= cold['voltage_mv'] + 1e-9
                            else 'extrapolated')
         except (ValueError, TypeError):

@@ -42,6 +42,24 @@ class SensorCalibrationTests(unittest.TestCase):
             self.assertEqual(row[f'{name}_calibration_quality'], 'extrapolated')
         self.assertEqual(named_reading(profile, 2, float('nan'))['sample_calibration_quality'], 'invalid_voltage')
 
+    def test_measured_anchor_fixed_log_profile_endpoints_and_extrapolation(self):
+        from sensor_calibration import profile_coefficients
+        import math
+        profile = load_profile(DEFAULT_PROFILE.with_name('nov27-measured-anchors.json'))
+        self.assertEqual(profile['model'], 'log-fixed')
+        for name, spec in profile['sensors'].items():
+            c1, c2, c3 = profile_coefficients(profile, spec)
+            for ref in ('warm','cold'):
+                point = spec[ref]
+                row = named_reading(profile, spec['channel'], point['voltage_mv'])
+                self.assertAlmostEqual(row[f'{name}_temperature_calibrated_k'], point['temperature_k'], places=8)
+                self.assertEqual(row[f'{name}_calibration_quality'], 'provisional_log_fixed')
+            for temperature in (65., 115., 310.):
+                voltage = c1-c2*temperature-c3*math.log(temperature)
+                row = named_reading(profile, spec['channel'], voltage)
+                self.assertAlmostEqual(row[f'{name}_temperature_calibrated_k'],temperature,places=8)
+                self.assertEqual(row[f'{name}_calibration_quality'], 'extrapolated' if temperature!=115. else 'provisional_log_fixed')
+
     def test_reversed_primary_and_raw_instrument_values_preserved(self):
         for primary, extra in [(1, 2), (2, 1)]:
             row = EventHandler(daq_example.SimulatedLockIn(), BothDiodes(primary),
