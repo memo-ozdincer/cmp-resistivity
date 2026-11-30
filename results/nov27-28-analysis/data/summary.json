@@ -91,6 +91,14 @@
     [
       "14_early_abrupt_drops",
       "Full resolution early voltage steps; indicated temperatures do not identify a superconducting transition."
+    ],
+    [
+      "15_warming_step_search",
+      "15-reading window median comparison and raw voltage detail"
+    ],
+    [
+      "16_matched_temperature_steps",
+      "Cooling and warming steps near similar indicated temperatures; warming amplitude much smaller"
     ]
   ],
   "Cold hold": {

@@ -38,6 +38,39 @@ Do not label either event Tc solely from the sharpness of the voltage step.
 [event rows](data/early_event_rows.csv) preserve the points. Reproduce using
 python results/nov27-28-analysis/early_events.py after analyze.py.
 
+## Full-resolution warming step search
+
+Following the early-drop review, a systematic search compared the median of
+15 valid consecutive readings before and after each candidate boundary
+(about 30 seconds per window), retaining the eight largest rises separated
+by at least 0.12 h. The [candidate CSV](data/warming_step_candidates.csv)
+contains all eight, with times, temperatures, before/after medians and
+relative change. The candidate boundary is a window statistic rather than
+the exact single-sample change time.
+
+Especially interesting: at 06:20:10 EST Nov 28, base plate 97.75 K,
+sample 189.96 K, X rises 0.1920 to 0.2112 mV (+19.2 µV, 10%).
+At 06:55:36 EST, base plate 106.64 K, sample 209.27 K, a smaller
++16.4 µV rise occurs. The biggest warming rise is +40.2 µV at
+237.64 K base plate, far above the expected transition.
+
+**A reverse-direction step near the earlier cooling event temperatures also
+exists:** at 09:58:12 EST (candidate boundary), base plate 147.32 K and
+sample 230.73 K, median X rises 0.1850 to 0.2048 mV (+19.8 µV).
+The visible step occurs ~09:58:20. The early cooling event had base plate
+149.09 K and sample 230.87 K. This is an intriguing correspondence in
+both indicated temperatures, but the warming rise is only about 5% of the
+roughly 386 µV initial cooling drop. Ch3 voltages differ substantially
+(about 806 mV warming versus 989 mV cooling). The same electrical state
+is not recovered, and no independently established sample Tc or current
+is available. The two events are candidates for further interpretation,
+not a confirmed reversible superconducting transition.
+
+[Warming step search](figures/15_warming_step_search.png) and
+[matched-temperature event comparison](figures/16_matched_temperature_steps.png).
+Both use unsmoothed voltage data; dashed lines on Figure 15 represent window
+medians. Reproduce using warming_events.py after analyze.py.
+
 ## Findings for the lab report
 
 **The electrical signal decreases substantially during cooling and the cold hold,
@@ -273,7 +306,7 @@ and distinguish thermal lag from intrinsic transition width.
 - raw/: five original GitHub backup ZIPs, source inventory, hashes verified.
 - data/: complete merged and long-run derived compressed CSVs, 1 K statistics,
   calibration sensitivities, repeatability and JSON summary.
-- figures/: fourteen scientific figures in PNG, PDF and SVG. Axis zooms are
+- figures/: sixteen scientific figures in PNG, PDF and SVG. Axis zooms are
   disclosed; raw points are preserved. Use the full-range plot alongside zooms.
 - photos/: original Nov 17–18 setup photos supplied earlier, JPEG previews,
   contact sheet, captions. These document early setup, not final Nov 27 wiring.
