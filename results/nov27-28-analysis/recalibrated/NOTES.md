@@ -34,6 +34,18 @@ Handout equation: V(T) = c1 − c2 T − c3 ln(T/1 K). Fit c1 and c2 to each pai
 
 The major cooling drop and matching warming increase occur at raw ch2 voltages 205.046 and 208.807 mV, respectively; these are observations independent of temperature calibration. The separate first warming rise has ch2=315.102 mV and provisional T≈115.5 K. No step has been forced to match the expected Tc.
 
+## Primary result: slow warming analysis
+
+[Warming-first analysis](warming-primary/NOTES.md) is the preferred interpretation for the lab report.
+The base plate crosses 100–115 K approximately 7.6 times more slowly on warming.
+The strongest near-transition warming step is +19.2 µV at provisional 115.5 K;
+a secondary +8.4 µV event occurs near 113 K. The 115.5 K step is robust against
+window choice but the local sample-temperature estimate falls during it; the
+113 K event has a locally rising sample trend across surrounding windows.
+These are candidate features with unresolved absolute calibration and electrical
+systematics, not confirmed Tc measurements.
+
+
 [Full raw event CSV](raw_event_account.csv) · [Overload rows](overload_events.csv)
 
 This supersedes the original provisional temperature axis **for this analysis**.

@@ -804,3 +804,10 @@ The sample warming feature at 06:20 EST now appears near 115.5 K; major
 cooling and later matching warming steps remain near 185 and 183 K. Ch3
 is a strong reservoir-diode candidate; ch4 remains unidentified. User recalls
 unplug/replug actions which may explain transient abnormalities.
+
+## Warming-first interpretation
+
+[Warming-priority analysis and figures](results/nov27-28-analysis/recalibrated/warming-primary/NOTES.md)
+quantify the slower thermal trend and two near-transition voltage rises.
+Primary 06:20 event +19.2 µV at provisional 115.5 K, secondary 06:08 event
++8.4 µV near 113 K. The local sample temperature fluctuates; no confirmed Tc.
