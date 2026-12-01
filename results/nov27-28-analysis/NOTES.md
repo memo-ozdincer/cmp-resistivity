@@ -69,3 +69,9 @@ Reproduce the current analysis:
 ```sh
 uv run --no-project --with pandas --with numpy --with matplotlib python results/nov27-28-analysis/recalibrate_from_run.py
 ```
+
+## Further calibration and sensor exploration
+
+[Read the exploratory fits and all-four-channel investigation](recalibrated/exploration/NOTES.md).
+The current measured-anchor calibration is retained; alternative c3 and channel
+fits are explicit sensitivity scenarios.

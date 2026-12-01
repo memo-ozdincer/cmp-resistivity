@@ -1,0 +1,5 @@
+event,ch2_center_mV,window_halfwidth_mV,phase,n,X_median_mV,X_min_mV,X_max_mV
+Early warming step,315.102,5,Cooling,66,0.7386,0.728,0.76
+Early warming step,315.102,5,Warming,841,0.1996,0.1792,0.218
+Matched cooling drop,205.046,5,Cooling,26,0.9227000000000001,0.8220000000000001,1.2614
+Matched cooling drop,205.046,5,Warming,643,0.1856,0.1686,0.2076

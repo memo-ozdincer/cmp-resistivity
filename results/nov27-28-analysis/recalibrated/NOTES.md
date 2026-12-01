@@ -215,3 +215,9 @@ resistivity figure. See the earlier complete uncertainty treatment in
   collection command. The profile supports the handout log model with
   extrapolation. No old raw files or hardware settings have changed;
   the legacy default remains available unmodified.
+
+## Further calibration and sensor exploration
+
+[Read the exploratory fits and all-four-channel investigation](exploration/NOTES.md).
+The current measured-anchor calibration is retained; alternative c3 and channel
+fits are explicit sensitivity scenarios.

@@ -1,0 +1,19 @@
+scenario,sensor,event,target_K,cold_required_mV,measured_cold_mean_mV,cold_difference_mV
+solve_cold_anchor_for_target,base_plate,Cooling drop,110.0,866.7782373874932,980.758783888889,-113.98054650139579
+solve_cold_anchor_for_target,base_plate,Cooling drop,115.0,878.7651198203956,980.758783888889,-101.99366406849333
+solve_cold_anchor_for_target,base_plate,Warming step near 98 K,110.0,1017.5076807306486,980.758783888889,36.74889684175969
+solve_cold_anchor_for_target,base_plate,Warming step near 98 K,115.0,1033.6434605856034,980.758783888889,52.88467669671445
+solve_cold_anchor_for_target,base_plate,Warming reverse step near 147 K,110.0,871.8690806770728,980.758783888889,-108.88970321181614
+solve_cold_anchor_for_target,base_plate,Warming reverse step near 147 K,115.0,883.9960909186615,980.758783888889,-96.76269297022748
+assume_990mV_at_77K,base_plate,Cooling drop,151.1730921140242,990.0,980.758783888889,9.241216111111044
+assume_990mV_at_77K,base_plate,Warming step near 98 K,100.81122596080466,990.0,980.758783888889,9.241216111111044
+assume_990mV_at_77K,base_plate,Warming reverse step near 147 K,149.47175731184714,990.0,980.758783888889,9.241216111111044
+solve_cold_anchor_for_target,sample,Cooling drop,110.0,236.35380860026538,376.13098611111104,-139.77717751084566
+solve_cold_anchor_for_target,sample,Cooling drop,115.0,242.08505141392433,376.13098611111104,-134.0459346971867
+solve_cold_anchor_for_target,sample,Warming step near 98 K,110.0,365.86787449900623,376.13098611111104,-10.263111612104808
+solve_cold_anchor_for_target,sample,Warming step near 98 K,115.0,375.1640516891789,376.13098611111104,-0.9669344219321374
+solve_cold_anchor_for_target,sample,Warming reverse step near 147 K,110.0,240.77975904226912,376.13098611111104,-135.35122706884192
+solve_cold_anchor_for_target,sample,Warming reverse step near 147 K,115.0,246.63282818243516,376.13098611111104,-129.49815792867588
+assume_990mV_at_77K,sample,Cooling drop,256.2875942157004,990.0,376.13098611111104,613.869013888889
+assume_990mV_at_77K,sample,Warming step near 98 K,231.14418094974639,990.0,376.13098611111104,613.869013888889
+assume_990mV_at_77K,sample,Warming reverse step near 147 K,255.4283397186556,990.0,376.13098611111104,613.869013888889
