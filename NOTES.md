@@ -811,3 +811,8 @@ unplug/replug actions which may explain transient abnormalities.
 quantify the slower thermal trend and two near-transition voltage rises.
 Primary 06:20 event +19.2 µV at provisional 115.5 K, secondary 06:08 event
 +8.4 µV near 113 K. The local sample temperature fluctuates; no confirmed Tc.
+
+
+## December 2 formal analysis and nitrogen-admission recollection
+
+See [the complete formal report](results/nov27-28-analysis/formal-analysis/bscco_formal_analysis.pdf), [new figures and uncertainty tables](results/nov27-28-analysis/formal-analysis/README.md), and notebook print packs. Operator recalled admitting nitrogen gas around Nov 27 11:16 EST, near the major cooling drop. All 425 historical real snapshots were audited: no optional event marker file. The timing and causal connection are unconfirmed; effect on thermal contact/pressure is a plausible confounder. The warm-up candidate remains a cautious provisional observation, not a definite Tc.

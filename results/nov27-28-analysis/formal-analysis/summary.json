@@ -1,0 +1,16 @@
+{
+  "rows": 63671,
+  "valid": 63664,
+  "overload": 6,
+  "interrupted": 1,
+  "sample_extrapolated": 8388,
+  "base_extrapolated": 1761,
+  "long_run_h": 34.87191871444445,
+  "current_values": 0,
+  "geometry_values": 0,
+  "current_scenario_A": 0.0798,
+  "warm_anchor_K": 296.65,
+  "cold_anchor_K": 77,
+  "c3_mV": 0.405,
+  "source": "../recalibrated/combined_recalibrated.csv.gz"
+}

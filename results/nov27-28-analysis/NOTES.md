@@ -1,5 +1,13 @@
 # Nov 27–28 BSCCO experiment — current analysis
 
+## Formal report and new observation (December 2)
+
+- [Formal 17-page analysis and complete embedded dataset](formal-analysis/bscco_formal_analysis.pdf)
+- [Notebook analysis figure print pack](formal-analysis/analysis_print_pack.pdf) · [Setup/photo print pack](formal-analysis/lab_setup_print_pack.pdf)
+- [Reproducible formal analysis and uncertainty tables](formal-analysis/README.md)
+
+The operator recalls introducing nitrogen gas into the tank around 11:16 EST on Nov 27. This could affect thermal coupling or coincide with an electrical disturbance, so the large cooling drop at 11:16:24 is not taken to be Tc. The optional marker file was absent from all 425 historical real snapshot blobs (see [event marker audit](formal-analysis/event_marker_audit.json)); timing is unverified. The original raw measurements and calibration are unchanged. Strict 30 s window analysis gives −430.1 µV for the cooling drop, +19.2 µV at the principal warming candidate, and +8.1 µV near 113 K. See the report for local block-bootstrap intervals, instrument bounds, calibration sensitivity, conditional resistance, and limitations.
+
 ## Observed voltage changes — raw event account
 
 Chronological list of the selected early steps, all eight previously ranked warming rises, and additional sustained drops of at least 0.030 mV found by a 15-reading median-window scan within each run. Repeated candidates for the same event are represented once; adjacent opposite-direction steps remain separate. Before/after X values are window medians; the four diode voltages and the two provisional temperatures are the **same recorded row at the listed time**, not window medians. Times are Toronto EST. These are observations, not assigned superconducting transition points.
