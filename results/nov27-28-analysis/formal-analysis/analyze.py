@@ -151,9 +151,23 @@ q=stat[(stat.block_rows==4)&stat.event.isin(['115.5 K candidate','113 K candidat
 for _,r in q.iterrows(): ax[1].plot(curr*1000,r.step_uV/1000/curr,label=r.event)
 ax[1].axvline(79.8,c=grey,ls='--',label='Earlier check');ax[1].set(xlabel='Assumed RMS current (mA)',ylabel='Conditional step ΔR (mΩ)',title='Current uncertainty | scenarios, not measurements');ax[1].legend()
 save(fig,'07_conditional_resistance')
-# all derived numbers data accessible, not fabricated geometry.
-res=valid[['timestamp_utc','run','phase',S,P,X,Y,'magnitude_from_XY_mV']].copy();res['conditional_R_mOhm_79p8mA']=res[X]/.0798;res.to_csv(F/'conditional_resistance.csv.gz',index=False,compression='gzip')
-meta={'rows':len(d),'valid':int(d.valid.sum()),'overload':int((d.quality=='lockin_overload').sum()),'interrupted':int((d.quality=='interrupted').sum()),'sample_extrapolated':int((d.sample_new_quality=='extrapolated').sum()),'base_extrapolated':int((d.base_plate_new_quality=='extrapolated').sum()),'long_run_h':float(d.long_run_h.max()),'current_values':int(d.current_rms_a.notna().sum()),'geometry_values':int(d.area_m2.notna().sum()),'current_scenario_A':.0798,'warm_anchor_K':296.65,'cold_anchor_K':77,'c3_mV':.405,'source':str(B.relative_to(F.parent.parent.parent)/'combined_recalibrated.csv.gz') if False else '../recalibrated/combined_recalibrated.csv.gz'}
+# Manufacturer nominal BSCCO geometry: TeachSpin CMP-SC rev 0.9, p. 2-3.
+w_m,t_m,L_m=3e-3,2e-3,9.4e-3
+A_m2=w_m*t_m; geometry=A_m2/L_m
+fig,ax=plt.subplots(1,2,figsize=(10,3.5),layout='constrained')
+for phase,c in [('Cooling',blue),('Warming',orange)]:
+    q=valid[valid.phase==phase]
+    ax[0].scatter(q[S],q[X]*1e-3/.0798*geometry*1e5,s=3,alpha=.35,label=phase,c=c,rasterized=True)
+    z=q[q[S].between(95,130)]
+    ax[1].scatter(z[S],z[X]*1e-3/.0798*geometry*1e5,s=6,alpha=.55,label=phase,c=c,rasterized=True)
+for a,title in zip(ax,['Full cooling and warming branches','Zoom: 95–130 K']):
+    a.set(xlabel='Provisional sample temperature (K)',ylabel='Conditional resistivity (mΩ cm)',title=title)
+    a.legend()
+fig.suptitle('Nominal BSCCO geometry | 79.8 mA RMS assumed; phase aligned',fontweight='bold')
+save(fig,'08_conditional_resistivity')
+# all derived numbers, including nominal geometry; raw data unchanged.
+res=valid[['timestamp_utc','run','phase',S,P,X,Y,'magnitude_from_XY_mV']].copy();res['conditional_R_mOhm_79p8mA']=res[X]/.0798;res['conditional_rho_ohm_m_nominal_geometry']=res['conditional_R_mOhm_79p8mA']*1e-3*geometry;res.to_csv(F/'conditional_resistance.csv.gz',index=False,compression='gzip')
+meta={'rows':len(d),'valid':int(d.valid.sum()),'overload':int((d.quality=='lockin_overload').sum()),'interrupted':int((d.quality=='interrupted').sum()),'sample_extrapolated':int((d.sample_new_quality=='extrapolated').sum()),'base_extrapolated':int((d.base_plate_new_quality=='extrapolated').sum()),'long_run_h':float(d.long_run_h.max()),'current_values':int(d.current_rms_a.notna().sum()),'geometry_values':int(d.area_m2.notna().sum()),'current_scenario_A':.0798,'nominal_width_m':w_m,'nominal_thickness_m':t_m,'nominal_contact_spacing_m':L_m,'nominal_area_m2':A_m2,'warm_anchor_K':296.65,'cold_anchor_K':77,'c3_mV':.405,'source':str(B.relative_to(F.parent.parent.parent)/'combined_recalibrated.csv.gz') if False else '../recalibrated/combined_recalibrated.csv.gz'}
 (F/'summary.json').write_text(json.dumps(meta,indent=2))
 print(stat[stat.block_rows==4][['event','step_uV','p025_uV','p975_uV','pre_sd_uV','post_sd_uV','delta_Y_uV','delta_mag_uV','sample_K','base_K']].to_string(index=False))
 print(cal[(cal.event=='115.5 K candidate')].to_string(index=False))

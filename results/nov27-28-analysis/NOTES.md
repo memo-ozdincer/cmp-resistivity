@@ -95,3 +95,8 @@ uv run --no-project --with pandas --with numpy --with matplotlib python results/
 [Read the exploratory fits and all-four-channel investigation](recalibrated/exploration/NOTES.md).
 The current measured-anchor calibration is retained; alternative c3 and channel
 fits are explicit sensitivity scenarios.
+
+
+## December 3 — manufacturer nominal specimen geometry recovered
+
+The [TeachSpin CMP Superconductivity manual](https://drive.google.com/file/d/1uA_uXytEExMdC5Lh8UktwG7mPQeB1Zmk/view), rev. 0.9, printed page 2-3 (PDF page 15), specifies 2.0 mm thickness, 3.0 mm width, 20 mm overall length and 9.4 mm inner voltage-contact spacing. Use A = 6.0e-6 m² and L = 9.4e-3 m. This supersedes earlier statements that nominal dimensions were unavailable, but is not a measurement of our specific specimen. With assumed 79.8 mA RMS and phase alignment, the 06:20 step corresponds to a conditional resistivity increase of 1.536e-7 Ω m (0.1440–0.1568 µΩ m voltage-only local interval). The actual resistivity remains conditional on current, geometry and phase. The apparent sampled temperature bracket is 115.50–116.01 K (midpoint 115.76 K, width 0.51 K), not a resolved intrinsic slope width. Updated formal report and print pack include the resistivity plot and table.

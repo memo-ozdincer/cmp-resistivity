@@ -816,3 +816,8 @@ Primary 06:20 event +19.2 µV at provisional 115.5 K, secondary 06:08 event
 ## December 2 formal analysis and nitrogen-admission recollection
 
 See [the complete formal report](results/nov27-28-analysis/formal-analysis/bscco_formal_analysis.pdf), [new figures and uncertainty tables](results/nov27-28-analysis/formal-analysis/README.md), and notebook print packs. Operator recalled admitting nitrogen gas around Nov 27 11:16 EST, near the major cooling drop. All 425 historical real snapshots were audited: no optional event marker file. The timing and causal connection are unconfirmed; effect on thermal contact/pressure is a plausible confounder. The warm-up candidate remains a cautious provisional observation, not a definite Tc.
+
+
+## December 3 — manufacturer nominal specimen geometry recovered
+
+The [TeachSpin CMP Superconductivity manual](https://drive.google.com/file/d/1uA_uXytEExMdC5Lh8UktwG7mPQeB1Zmk/view), rev. 0.9, printed page 2-3 (PDF page 15), specifies 2.0 mm thickness, 3.0 mm width, 20 mm overall length and 9.4 mm inner voltage-contact spacing. Use A = 6.0e-6 m² and L = 9.4e-3 m. This supersedes earlier statements that nominal dimensions were unavailable, but is not a measurement of our specific specimen. With assumed 79.8 mA RMS and phase alignment, the 06:20 step corresponds to a conditional resistivity increase of 1.536e-7 Ω m (0.1440–0.1568 µΩ m voltage-only local interval). The actual resistivity remains conditional on current, geometry and phase. The apparent sampled temperature bracket is 115.50–116.01 K (midpoint 115.76 K, width 0.51 K), not a resolved intrinsic slope width. Updated formal report and print pack include the resistivity plot and table.
